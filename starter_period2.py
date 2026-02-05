@@ -33,6 +33,17 @@ def parse_line(line: str):
     Returns (timestamp, level, service, message) OR None if format invalid.
     """
     # TODO 1: Implement parse_line (same rules as Period 1)
+    line = line.strip()
+    if not line:
+        return None
+    
+    parts = [part.strip() for part in line.split('|')]
+    
+    if len(parts) != 4:
+        return None
+    
+    return tuple(parts)
+
     pass
 
 
